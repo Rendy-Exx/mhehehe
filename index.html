@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171819">
+<title>For Sayangg (gabiasa manggil sisil) — A Story Written For You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  
+<style>
+:root {
+  --bg:#171819;
+  --panel:#222425;
+  --silver:#c8c4b9;
+  --white:#efeee9;
+  --muted:#999b9b;
+  --line:#414343;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#383a39,transparent 60%),
+    var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button { font-family:inherit; cursor:pointer; }
+
+#stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:white;
+  opacity:.3;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity:.04; transform:scale(.5); }
+}
+
+.app {
+  width:min(90%,620px);
+  min-height:100vh;
+  margin:auto;
+  padding:35px 0 55px;
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.brand,.counter,.eyebrow {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--silver);
+}
+
+.counter { color:var(--muted); }
+
+.progress {
+  height:2px;
+  background:#353737;
+  margin-bottom:45px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:14.285%;
+  background:var(--silver);
+  transition:width .6s ease;
+}
+
+.page {
+  display:none;
+  animation:appear .65s ease both;
+}
+
+.page.active { display:block; }
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+}
+
+h1 {
+  font-size:clamp(42px,9vw,66px);
+  line-height:1.16;
+}
+
+h2 {
+  font-size:clamp(30px,7vw,45px);
+  line-height:1.3;
+}
+
+.italic {
+  color:var(--silver);
+  font-style:italic;
+}
+
+.eyebrow { margin-bottom:23px; }
+
+.description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  font-weight:300;
+  margin-top:24px;
+}
+
+.center { text-align:center; }
+
+.center .description {
+  max-width:470px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.divider {
+  width:48px;
+  height:1px;
+  background:var(--silver);
+  opacity:.6;
+  margin:27px 0;
+}
+
+.center .divider { margin:27px auto; }
+
+.button {
+  background:var(--silver);
+  color:#202020;
+  border:1px solid var(--silver);
+  border-radius:3px;
+  padding:14px 22px;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.button:hover {
+  background:white;
+  transform:translateY(-3px);
+}
+
+.outline {
+  background:transparent;
+  color:var(--white);
+  border:1px solid #666;
+  border-radius:3px;
+  padding:14px 22px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
+.center .actions { justify-content:center; }
+
+.card {
+  background:linear-gradient(145deg,#292b2b,#202222);
+  border:1px solid var(--line);
+  padding:25px;
+  margin-top:25px;
+  border-radius:4px;
+}
+
+.quote {
+  font-family:'Playfair Display',serif;
+  color:#dedbd1;
+  font-size:21px;
+  line-height:1.8;
+}
+
+.small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.number {
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  color:#777970;
+  margin-bottom:12px;
+}
+
+.memory-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.memory-item {
+  padding:19px 14px;
+  background:#292b2b;
+  border:1px solid var(--line);
+}
+
+.memory-item span {
+  color:var(--silver);
+  font-size:9px;
+  letter-spacing:1.5px;
+  display:block;
+  margin-bottom:12px;
+}
+
+.memory-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.bottom-nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-top:38px;
+}
+
+.nav-btn {
+  background:transparent;
+  border:0;
+  color:var(--silver);
+  font-size:11px;
+  letter-spacing:1px;
+  padding:8px 0;
+}
+
+.nav-btn:disabled {
+  opacity:.2;
+  cursor:default;
+}
+
+.music-box {
+  padding:22px;
+  background:#242626;
+  border:1px solid #454747;
+  margin-top:25px;
+}
+
+.music-heading {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+}
+
+.music-sub {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:7px;
+  line-height:1.7;
+}
+
+.video-frame {
+  width:100%;
+  aspect-ratio:16/9;
+  margin-top:20px;
+  background:#101111;
+}
+
+.video-frame iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.song-note {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:17px;
+}
+
+.answer-area {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:35px;
+}
+
+#noBtn { position:relative; }
+
+.decline-link {
+  display:block;
+  margin:22px auto 0;
+  border:0;
+  background:transparent;
+  color:#929292;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  font-size:11px;
+}
+
+.ending-note {
+  border-left:1px solid #777;
+  padding-left:17px;
+  text-align:left;
+  color:#b6b5ae;
+  font-size:13px;
+  line-height:2;
+  margin-top:28px;
+}
+
+.signature {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--silver);
+  font-size:20px;
+  margin-top:30px;
+}
+
+.final-heart {
+  font-size:37px;
+  margin-bottom:22px;
+}
+
+#endingYes,#endingNo { padding-top:15px; }
+
+#endingYes .final-heart { color:#c8c4b9; }
+
+@media(max-width:400px) {
+  .app { padding-top:30px; }
+  .memory-list { gap:8px; }
+  .memory-item { padding:14px 10px; }
+  .card { padding:20px; }
+}
+/* ===================================
+   MUSIC CONTROL
+=================================== */
+
+.music-toggle {
+  background: transparent;
+  color: var(--silver);
+  border: 1px solid #555858;
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.music-toggle:hover {
+  background: #303333;
+  border-color: var(--silver);
+}
+
+@media(max-width:400px) {
+  .music-toggle {
+    padding: 7px 6px;
+    font-size: 8px;
+  }
+
+  .brand {
+    letter-spacing: 1.5px;
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="bgMusic" src="lagu.mp3" autoplay preload="auto"></audio>
+
+<main class="app">
+
+<header class="topbar">
+  <div class="brand">S. / A LITTLE STORY</div>
+
+  <button class="music-toggle" id="musicToggle"
+    onclick="toggleMusic()">
+    SOUND ON
+  </button>
+
+  <div class="counter" id="counter">01 / 07</div>
+</header>
+
+<div class="progress">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- 01: OPENING -->
+<section class="page active center" data-page="0">
+
+  <div class="eyebrow">A PRIVATE LITTLE LETTER</div>
+
+  <h1>Something<br>is waiting <span class="italic">for you.</span></h1>
+
+  <p class="description">
+    Sayanggg<br>
+    Aku punya sesuatu yang ingin aku
+    sampaikan kepadamu.
+    <br><br>
+    Mungkin hanya membutuhkan beberapa menit
+    untuk membaca semuanya.
+    Tapi semoga kamu bisa merasakan
+    ketulusan di setiap katanya.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="small">TAKE YOUR TIME. NO RUSH.</div>
+
+  <div class="actions" style="justify-content:center">
+    <button class="button" onclick="nextPage()">
+      OPEN MY LETTER →
+    </button>
+  </div>
+</section>
+
+<!-- 02: INTRODUCTION -->
+<section class="page" data-page="1">
+
+  <div class="eyebrow">02 — THE BEGINNING</div>
+
+  <h2>Where do I <span class="italic">begin?</span></h2>
+
+  <p class="description">
+    Sayanggg, mungkin aku bukan seseorang
+    yang pandai menyusun kata-kata indah.
+    <br><br>
+    Tapi ada satu hal yang ingin aku
+    sampaikan dengan jujur.
+    <br><br>
+    Ada seseorang yang belakangan ini
+    sering bikin qku nyaman
+    <br><br>
+    And that person is you.
+  </p>
+
+  <div class="card">
+    <p class="quote">
+      "Sometimes, the most meaningful things
+      begin with the simplest feelings."
+    </p>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <button class="nav-btn" onclick="nextPage()">CONTINUE →</button>
+  </div>
+</section>
+
+<!-- 03: LITTLE THINGS -->
+<section class="page" data-page="2">
+
+  <div class="eyebrow">03 — THE LITTLE THINGS</div>
+
+  <h2>It's the little things <span class="italic">about you.</span></h2>
+
+  <p class="description">
+    Kadang hal-hal kecil justru menjadi
+    alasan seseorang terasa istimewa.
+    Bukan sesuatu yang harus luar biasa.
+  </p>
+
+  <div class="memory-list">
+
+    <div class="memory-item">
+      <span>01 / YOUR PRESENCE</span>
+      <p>Kehadiranmu punya cara tersendiri untuk membuat hari terasa berbeda.</p>
+    </div>
+
+    <div class="memory-item">
+      <span>02 / YOUR STORIES</span>
+      <p>Ada banyak cerita darimu yang ingin aku dengarkan.</p>
+    </div>
+
+    <div class="memory-item">
+      <span>03 / YOUR SMILE</span>
+      <p>Hal sederhana yang bisa membuat orang lain ikut bahagia.</p>
+    </div>
+
+    <div class="memory-item">
+      <span>04 / JUST YOU</span>
+      <p>Bukan karena sempurna, tetapi karena kamu menjadi dirimu sendiri.</p>
+    </div>
+
+  </div>
+
+  <p class="description">
+    And honestly, I want to know more
+    about the person behind all those little things.
+  </p>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <button class="nav-btn" onclick="nextPage()">CONTINUE →</button>
+  </div>
+</section>
+
+<!-- 04: HONEST FEELINGS -->
+<section class="page" data-page="3">
+
+  <div class="eyebrow">04 — IF YOU ONLY KNEW</div>
+
+  <div class="number">04.</div>
+
+  <h2>There are things<br>I never <span class="italic">said.</span></h2>
+
+  <div class="divider"></div>
+
+  <p class="description">
+    Aku mungkin nggak selalu pandai
+    menunjukkan apa yang sebenarnya aku rasakan.
+    <br><br>
+    Ada banyak hal yang hanya tersimpan
+    di dalam pikiran, karena terkadang
+    aku sendiri bingung bagaimana
+    cara mengungkapkannya.
+    <br><br>
+    Tapi semakin aku mengenalmu,
+    semakin aku sadar bahwa aku nggak
+    ingin selamanya hanya menjadi seseorang
+    yang menyimpan rasa kepadamu.
+    <br><br>
+    Aku ingin mengenalmu lebih dekat,
+    mendengar cerita sederhana tentang harimu,
+    dan memahami hal-hal kecil yang
+    mungkin nggak diketahui banyak orang.
+  </p>
+
+  <div class="card">
+    <p class="quote">
+      "I don't need a perfect story.
+      I just hope I can be part
+      of a genuine one."
+    </p>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <button class="nav-btn" onclick="nextPage()">CONTINUE →</button>
+  </div>
+</section>
+
+<!-- 05: PROMISE -->
+<section class="page" data-page="4">
+
+  <div class="eyebrow">05 — A LITTLE PROMISE</div>
+
+  <h2>Not a perfect <span class="italic">promise.</span></h2>
+
+  <p class="description">
+    Aku nggak akan bilang bahwa aku
+    bisa menjadi seseorang yang sempurna.
+    Aku juga nggak bisa menjanjikan
+    setiap hari akan selalu menyenangkan.
+    <br><br>
+    Tapi kalau suatu saat kita punya
+    kesempatan untuk berjalan bersama,
+    ada beberapa hal yang ingin aku pelajari.
+  </p>
+
+  <div class="card">
+    <p class="quote">
+      To listen, not just to hear.
+      <br><br>
+      To understand, not just to assume.
+      <br><br>
+      To respect, not just to expect.
+      <br><br>
+      And to stay honest, even when
+      things aren't easy.
+    </p>
+  </div>
+
+  <p class="description">
+    Karena buatku, perasaan yang tulus
+    harus disertai sikap yang tulus juga.
+  </p>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <button class="nav-btn" onclick="nextPage()">CONTINUE →</button>
+  </div>
+</section>
+
+<!-- 06: MUSIC -->
+<section class="page" data-page="5">
+
+  <div class="eyebrow">06 — A SONG FOR YOU</div>
+
+  <h2>Let this song<br>say <span class="italic">something.</span></h2>
+
+  <p class="description">
+    Ada hal-hal yang terkadang lebih
+    mudah dirasakan lewat sebuah lagu.
+    <br><br>
+    Jadi aku ingin menyisihkan satu lagu
+    untuk menemani surat kecil ini.
+  </p>
+
+  <div class="music-box">
+
+    <div class="music-heading">Aku Milikmu</div>
+
+    <div class="music-sub">
+      Dewa 19 · Format Masa Depan<br>
+      Official Remastered Video
+    </div>
+
+    <div class="video-frame">
+      <iframe
+        src="https://www.youtube.com/embed/lHC_pKJKKg8?rel=0&playsinline=1"
+        title="Dewa 19 - Aku Milikmu Official Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <p class="song-note">
+      Tekan tombol play untuk mendengarkan
+      lagunya dari awal, termasuk intro-nya.
+      Kamu bisa melanjutkan membaca sambil
+      menikmati musik ini.
+    </p>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <button class="nav-btn" onclick="nextPage()">CONTINUE →</button>
+  </div>
+</section>
+
+<!-- 07: THE QUESTION -->
+<section class="page center" data-page="6">
+
+  <div class="eyebrow">07 — THE QUESTION</div>
+
+  <h1>So, sayanggg...<br><span class="italic">one last thing.</span></h1>
+
+  <p class="description">
+    Setelah semua yang aku tulis,
+    sebenarnya ada satu pertanyaan
+    yang ingin aku sampaikan sejak awal.
+  </p>
+
+  <div class="divider"></div>
+
+  <h2 style="font-size:27px">
+    Would you like to be<br>
+    <span class="italic">someone special in my life?</span>
+  </h2>
+
+  <p class="description">
+    Nggak perlu terburu-buru.
+    Jawab sesuai apa yang benar-benar
+    kamu rasakan, ya.
+  </p>
+
+  <div class="answer-area">
+
+    <button class="button" onclick="showEnding('yes')">
+      YES, I'D LOVE TO ♡
+    </button>
+
+    <button class="outline" id="noBtn"
+      onmouseenter="moveNo()"
+      onclick="moveNo()">
+      NO, SORRY.
+    </button>
+
+  </div>
+
+  <button class="decline-link" onclick="showEnding('no')">
+    I want to answer honestly instead.
+  </button>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="prevPage()">← BACK</button>
+    <span class="small">THE END OF THIS LETTER</span>
+  </div>
+</section>
+
+<!-- ENDING YES -->
+<section class="page center" id="endingYes">
+
+  <div class="final-heart">♡</div>
+
+  <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+
+  <h1>Thank you,<br><span class="italic">Sayanggg.</span></h1>
+
+  <p class="description">
+    Aku nggak tahu harus mulai dari mana
+    untuk menjelaskan betapa berartinya
+    kesempatan ini.
+    <br><br>
+    Terima kasih sudah membuka ruang
+    untuk aku mengenalmu lebih jauh.
+    <br><br>
+    Aku nggak ingin menjanjikan dunia
+    lewat kata-kata. Aku lebih ingin
+    membuktikan ketulusan melalui hal-hal
+    sederhana yang kita jalani bersama.
+    <br><br>
+    Semoga kita bisa saling memahami,
+    saling menghargai, dan menciptakan
+    cerita yang baik.
+    <br><br>
+    Let's make something meaningful,
+    one day at a time.
+  </p>
+
+  <div class="ending-note">
+    "No grand promises. Just two people
+    willing to understand each other
+    and see where this story goes."
+  </div>
+
+  <div class="signature">
+    With sincerity, from me.
+  </div>
+
+  <button class="nav-btn" style="margin-top:35px"
+    onclick="restart()">↻ READ AGAIN</button>
+</section>
+
+<!-- ENDING NO -->
+<section class="page center" id="endingNo">
+
+  <div class="eyebrow">AN HONEST ANSWER</div>
+
+  <h1>It's okay,<br><span class="italic">Sayanggg.</span></h1>
+
+  <p class="description">
+    Terima kasih sudah membaca semuanya
+    dan sudah jujur menyampaikan apa
+    yang kamu rasakan.
+    <br><br>
+    Aku mungkin berharap jawabannya berbeda,
+    tapi aku tetap menghargai keputusanmu.
+    <br><br>
+    Kamu nggak perlu merasa bersalah
+    hanya karena perasaan kita mungkin
+    nggak berada di tempat yang sama.
+    <br><br>
+    Semoga hari-harimu tetap menyenangkan,
+    banyak hal baik datang kepadamu,
+    dan kamu selalu punya alasan
+    untuk tersenyum.
+    <br><br>
+    Thank you for being honest.
+  </p>
+
+  <div class="ending-note">
+    "Some feelings don't need to be returned
+    to be sincere."
+  </div>
+
+  <div class="signature">Take care, Sayanggg.</div>
+
+  <button class="nav-btn" style="margin-top:35px"
+    onclick="restart()">↻ READ AGAIN</button>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
